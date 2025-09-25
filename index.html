@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Hub - Unified Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Smart Student Hub</h1>
+            </div>
+            <div class="loading-spinner"></div>
+            <p>Initializing your digital portfolio...</p>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app" class="app-container">
+
+        <!-- Login View -->
+        <div id="loginView" class="view active">
+            <div class="login-background">
+            </div>
+
+            <div class="login-container">
+                <div class="login-card">
+                    <!-- Logo Section -->
+                    <div class="login-header">
+                        <div class="logo-section">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h1>Smart Student Hub</h1>
+                        </div>
+                        <p class="login-subtitle">Empowering students with digital portfolios</p>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="role-selection">
+                        <h2>Choose Your Role</h2>
+                        <p>Select how you'd like to access the platform</p>
+
+                        <div class="role-cards-landscape">
+                            <div class="role-card student-card" data-role="student">
+                                <div class="role-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="role-content">
+                                    <h3>Student</h3>
+                                    <p>Track achievements, build portfolio, and showcase your journey</p>
+                                    <!-- <ul class="role-features">
+                                        <li><i class="fas fa-check"></i> Activity Tracking</li>
+                                        <li><i class="fas fa-check"></i> Digital Portfolio</li>
+                                        <li><i class="fas fa-check"></i> Achievement Badges</li>
+                                    </ul> -->
+                                </div>
+                                <div class="role-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <div class="role-card faculty-card" data-role="faculty">
+                                <div class="role-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="role-content">
+                                    <h3>Faculty</h3>
+                                    <p>Manage students, approve activities, and track academic progress</p>
+                                    <!-- <ul class="role-features">
+                                        <li><i class="fas fa-check"></i> Student Management</li>
+                                        <li><i class="fas fa-check"></i> Activity Approval</li>
+                                        <li><i class="fas fa-check"></i> Analytics Dashboard</li>
+                                    </ul> -->
+                                </div>
+                                <div class="role-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+
+                            <div class="role-card admin-card" data-role="admin">
+                                <div class="role-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div class="role-content">
+                                    <h3>Admin</h3>
+                                    <p>Control website, manage users, and oversee system operations</p>
+                                    <!-- <ul class="role-features">
+                                        <li><i class="fas fa-check"></i> System Management</li>
+                                        <li><i class="fas fa-check"></i> User Control</li>
+                                        <li><i class="fas fa-check"></i> Website Administration</li>
+                                    </ul> -->
+                                </div>
+                                <div class="role-arrow">
+                                    <i class="fas fa-arrow-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="login-footer">
+                        <div class="features-preview">
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Secure & Verified</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-mobile-alt"></i>
+                                <span>Mobile Friendly</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-cloud"></i>
+                                <span>Cloud Sync</span>
+                            </div>
+                        </div>
+
+                        <div class="login-help">
+                            <p>Need help? <a href="#" onclick="showHelp()">Contact Support</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Student Dashboard View -->
+        <div id="studentView" class="view">
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h2>Smart Student Hub</h2>
+                        </div>
+                    </div>
+                    <ul>
+                        <li class="nav-item active" data-view="studentDashboard">
+                            <i class="fas fa-home"></i> <span>Dashboard</span>
+                        </li>
+                        <li class="nav-item" data-view="studentActivities">
+                            <i class="fas fa-tasks"></i> <span>Activities</span>
+                        </li>
+                        <li class="nav-item" data-view="studentPortfolio">
+                            <i class="fas fa-briefcase"></i> <span>Portfolio</span>
+                        </li>
+                        <li class="nav-item" data-view="studentAnalytics">
+                            <i class="fas fa-chart-line"></i> <span>Analytics</span>
+                        </li>
+                        <li class="nav-item settings-button-container" onclick="toggleSettingsView()">
+                            <i class="fas fa-cog"></i> <span>Settings</span>
+                        </li>
+                        <li class="nav-item" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+                        </li>
+                    </ul>
+
+                    <!-- Settings Content (hidden by default) -->
+                    <div class="settings-content" id="settingsContent" style="display: none;">
+                        <div class="settings-header">
+                            <button class="back-to-menu-btn" onclick="toggleSettingsView()">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div class="settings-title">
+                                <i class="fas fa-cog"></i>
+                                <h2>Settings</h2>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-sections">
+                            <!-- Theme Toggle Section -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-palette"></i> Theme</h3>
+                                <div class="theme-toggle-settings">
+                                    <div class="theme-toggle">
+                                        <span class="sun">☀️</span>
+                                        <input type="checkbox" id="themeToggleSettings">
+                                        <label for="themeToggleSettings" class="toggle-switch"></label>
+                                        <span class="moon">🌙</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notifications Section -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                                <div class="settings-options">
+                                    <div class="option-item">
+                                        <span>Email Notifications</span>
+                                        <label class="toggle-switch-small">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="option-item">
+                                        <span>Activity Reminders</span>
+                                        <label class="toggle-switch-small">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Help Section -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-question-circle"></i> Help & Support</h3>
+                                <button class="help-btn" onclick="showHelp()">
+                                    <i class="fas fa-life-ring"></i>
+                                    <span>Get Help</span>
+                                </button>
+                            </div>
+
+                            <!-- Logout Section -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-sign-out-alt"></i> Account</h3>
+                                <button class="logout-btn-settings" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="sidebar-footer">
+                        <div class="theme-toggle">
+                            <span class="sun">☀️</span>
+                            <input type="checkbox" id="themeToggle">
+                            <label for="themeToggle" class="toggle-switch"></label>
+                            <span class="moon">🌙</span>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div> -->
+
+                    <!-- Settings Popup -->
+                    <div class="popup-overlay" id="settingsPopup">
+                        <div class="popup">
+                            <h3>Settings</h3>
+                            <span class="close-btn" onclick="closeSettings()"> ✖ </span>
+                            <br>
+                            <!-- Theme Toggle -->
+                            <div class="theme-toggle">
+                                <span class="sun">☀️</span>
+                                <input type="checkbox" id="themeToggle">
+                                <label for="themeToggle" class="toggle-switch"></label>
+                                <span class="moon">🌙</span>
+                            </div>
+
+                            <br>
+                            <button class="logout-btn" onclick="logout()">Logout</button>
+                        </div>
+                    </div>
+                </aside>
+
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Top Header -->
+                    <header class="top-header">
+                        <div class="header-left">
+
+                            <!-- Menu Button -->
+                            <button id="menuToggle" class="menu-btn">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h1>Welcome back, <span class="gradient-text">Barshita!</span></h1>
+                            <p>Track your achievements and build your digital portfolio</p>
+                        </div>
+
+
+                        <div class="header-right">
+                            <div class="notification-bell">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">3</span>
+                            </div>
+
+                            <div class="profile-section" id="profileMenuBtn">
+                                <div class="profile-info">
+                                    <span class="profile-name">Barshita</span>
+                                    <span class="profile-role">Student</span>
+                                </div>
+                                <img src="/SIH/student_icon.JPG" alt="Profile Picture" class="profile-img">
+                            </div>
+
+                            <!-- Profile Popup -->
+                            <div class="popup-overlay" id="profilePopup">
+                                <div class="popup">
+                                    <h3>Profile Menu</h3>
+                                    <span class="close-btn" onclick="closeProfilePopup()"> ✖ </span>
+                                    <ul class="popup-list">
+                                        <li><button onclick="showNotification('Personal Info clicked')">Personal
+                                                Info</button></li>
+                                        <li><button onclick="showNotification('Academic Details clicked')">Academic
+                                                Details</button>
+                                        </li>
+                                        <li><button onclick="showNotification('Achievement Badges clicked')">Achievement
+                                                Badges</button></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </header>
+
+                    <!-- Student Dashboard Content -->
+                    <div id="studentDashboard" class="dashboard-content active">
+                        <!-- Quick Stats -->
+                        <section class="quick-stats">
+                            <div class="stat-card gradient-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>24</h3>
+                                    <p>Activities Completed</p>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar" style="width: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card gradient-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>18</h3>
+                                    <p>Tasks Completed</p>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card gradient-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-portfolio"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>12</h3>
+                                    <p>Portfolio Items</p>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar" style="width: 60%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card gradient-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>4.8</h3>
+                                    <p>Overall Rating</p>
+                                    <div class="stat-progress">
+                                        <div class="progress-bar" style="width: 96%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Main Content Grid -->
+                        <div class="content-grid">
+                            <!-- Recent Activities -->
+                            <section class="recent-activities">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-clock"></i> Recent Activities</h2>
+                                    <button class="view-all-btn">View All</button>
+                                </div>
+
+                                <div class="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-certificate"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Certification Submitted</h4>
+                                            <p>Python Programming Certificate</p>
+                                            <span class="activity-time">2 hours ago</span>
+                                        </div>
+                                        <div class="activity-status approved">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Workshop Completed</h4>
+                                            <p>Data Science Workshop</p>
+                                            <span class="activity-time">5 hours ago</span>
+                                        </div>
+                                        <div class="activity-status pending">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="activity-item">
+                                        <div class="activity-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div class="activity-content">
+                                            <h4>Project Added</h4>
+                                            <p>E-commerce Web Application</p>
+                                            <span class="activity-time">1 day ago</span>
+                                        </div>
+                                        <div class="activity-status approved">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Portfolio Preview -->
+                            <section class="portfolio-preview">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-briefcase"></i> Portfolio Highlights</h2>
+                                    <button class="view-all-btn">View Portfolio</button>
+                                </div>
+
+                                <div class="portfolio-grid">
+                                    <div class="portfolio-card">
+                                        <div class="portfolio-image">
+                                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop"
+                                                alt="Project">
+                                            <div class="portfolio-overlay">
+                                                <i class="fas fa-eye"></i>
+                                            </div>
+                                        </div>
+                                        <div class="portfolio-content">
+                                            <h4>E-commerce Platform</h4>
+                                            <p>Full-stack web application</p>
+                                            <div class="portfolio-tags">
+                                                <span class="tag">React</span>
+                                                <span class="tag">Node.js</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="portfolio-card">
+                                        <div class="portfolio-image">
+                                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop"
+                                                alt="Project">
+                                            <div class="portfolio-overlay">
+                                                <i class="fas fa-eye"></i>
+                                            </div>
+                                        </div>
+                                        <div class="portfolio-content">
+                                            <h4>Data Analytics Dashboard</h4>
+                                            <p>Business intelligence tool</p>
+                                            <div class="portfolio-tags">
+                                                <span class="tag">Python</span>
+                                                <span class="tag">Tableau</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="portfolio-card">
+                                        <div class="portfolio-image">
+                                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=200&fit=crop"
+                                                alt="Project">
+                                            <div class="portfolio-overlay">
+                                                <i class="fas fa-eye"></i>
+                                            </div>
+                                        </div>
+                                        <div class="portfolio-content">
+                                            <h4>Mobile App</h4>
+                                            <p>Cross-platform mobile app</p>
+                                            <div class="portfolio-tags">
+                                                <span class="tag">Flutter</span>
+                                                <span class="tag">Firebase</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Achievement Badges -->
+                            <section class="achievement-badges">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-medal"></i> Achievement Badges</h2>
+                                </div>
+
+                                <div class="badges-grid">
+                                    <div class="badge-card">
+                                        <i class="fas fa-code"></i>
+                                        <h4>Code Master</h4>
+                                        <p>Completed 50+ coding challenges</p>
+                                    </div>
+
+                                    <div class="badge-card">
+                                        <i class="fas fa-users"></i>
+                                        <h4>Team Player</h4>
+                                        <p>Led 5+ group projects</p>
+                                    </div>
+
+                                    <div class="badge-card">
+                                        <i class="fas fa-graduation-cap"></i>
+                                        <h4>Scholar</h4>
+                                        <p>Maintained 90%+ GPA</p>
+                                    </div>
+
+                                    <div class="badge-card">
+                                        <i class="fas fa-heart"></i>
+                                        <h4>Volunteer</h4>
+                                        <p>100+ community service hours</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Quick Actions -->
+                            <section class="quick-actions">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                                </div>
+
+                                <div class="actions-grid">
+                                    <button class="action-btn" onclick="showAddActivity()">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add Activity</span>
+                                    </button>
+
+                                    <button class="action-btn" onclick="showUploadCertificate()">
+                                        <i class="fas fa-upload"></i>
+                                        <span>Upload Certificate</span>
+                                    </button>
+
+                                    <button class="action-btn" onclick="downloadPortfolio()">
+                                        <i class="fas fa-download"></i>
+                                        <span>Download Portfolio</span>
+                                    </button>
+
+                                    <button class="action-btn" onclick="shareProfile()">
+                                        <i class="fas fa-share"></i>
+                                        <span>Share Profile</span>
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Other Student Views (Activities, Portfolio, Analytics, Settings) -->
+                    <div id="studentActivities" class="dashboard-content">
+                        <!-- Activities Header -->
+                        <div class="section-header">
+                            <h1><i class="fas fa-tasks"></i> Activities Management</h1>
+                            <button class="view-all-btn" onclick="showAddActivity()">
+                                <i class="fas fa-plus"></i> Add Activity
+                            </button>
+                        </div>
+
+                        <!-- Activity Categories -->
+                        <div class="activity-categories">
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <h3>Academic</h3>
+                                <p>Course projects, research, assignments</p>
+                                <span class="count">12 activities</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3>Extracurricular</h3>
+                                <p>Clubs, sports, volunteer work</p>
+                                <span class="count">8 activities</span>
+                            </div>
+                            <div class="category-card">
+                                <div class="category-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h3>Professional</h3>
+                                <p>Internships, workshops, certifications</p>
+                                <span class="count">5 activities</span>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activities List -->
+                        <div class="activities-list">
+                            <h2><i class="fas fa-clock"></i> Recent Activities</h2>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Web Development Project</h4>
+                                    <p>E-commerce platform using React and Node.js</p>
+                                    <span class="activity-time">Completed 2 days ago</span>
+                                </div>
+                                <div class="activity-status completed">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Python Certification</h4>
+                                    <p>Data Science and Machine Learning</p>
+                                    <span class="activity-time">Completed 1 week ago</span>
+                                </div>
+                                <div class="activity-status completed">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Hackathon Participation</h4>
+                                    <p>24-hour coding competition</p>
+                                    <span class="activity-time">In progress</span>
+                                </div>
+                                <div class="activity-status pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="studentPortfolio" class="dashboard-content">
+                        <!-- Portfolio Header -->
+                        <div class="section-header">
+                            <h1><i class="fas fa-briefcase"></i> Portfolio Management</h1>
+                            <button class="view-all-btn" onclick="downloadPortfolio()">
+                                <i class="fas fa-download"></i> Download Portfolio
+                            </button>
+                        </div>
+
+                        <!-- Portfolio Stats -->
+                        <div class="portfolio-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>15</h3>
+                                    <p>Total Projects</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>1,247</h3>
+                                    <p>Profile Views</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>4.9</h3>
+                                    <p>Average Rating</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Portfolio Projects Grid -->
+                        <div class="portfolio-projects">
+                            <h2><i class="fas fa-folder-open"></i> My Projects</h2>
+                            <div class="projects-grid">
+                                <div class="project-card">
+                                    <div class="project-image">
+                                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=300&h=200&fit=crop" alt="E-commerce Platform">
+                                        <div class="project-overlay">
+                                            <button class="view-project-btn">
+                                                <i class="fas fa-eye"></i> View Project
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="project-content">
+                                        <h4>E-commerce Platform</h4>
+                                        <p>Full-stack web application with React, Node.js, and MongoDB</p>
+                                        <div class="project-tags">
+                                            <span class="tag">React</span>
+                                            <span class="tag">Node.js</span>
+                                            <span class="tag">MongoDB</span>
+                                        </div>
+                                        <div class="project-meta">
+                                            <span class="project-date">Dec 2023</span>
+                                            <span class="project-status completed">Completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="project-card">
+                                    <div class="project-image">
+                                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=300&h=200&fit=crop" alt="Data Analytics Dashboard">
+                                        <div class="project-overlay">
+                                            <button class="view-project-btn">
+                                                <i class="fas fa-eye"></i> View Project
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="project-content">
+                                        <h4>Data Analytics Dashboard</h4>
+                                        <p>Business intelligence tool with Python and Tableau</p>
+                                        <div class="project-tags">
+                                            <span class="tag">Python</span>
+                                            <span class="tag">Tableau</span>
+                                            <span class="tag">SQL</span>
+                                        </div>
+                                        <div class="project-meta">
+                                            <span class="project-date">Nov 2023</span>
+                                            <span class="project-status completed">Completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="project-card">
+                                    <div class="project-image">
+                                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=300&h=200&fit=crop" alt="Mobile App">
+                                        <div class="project-overlay">
+                                            <button class="view-project-btn">
+                                                <i class="fas fa-eye"></i> View Project
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="project-content">
+                                        <h4>Task Management App</h4>
+                                        <p>Cross-platform mobile app with Flutter and Firebase</p>
+                                        <div class="project-tags">
+                                            <span class="tag">Flutter</span>
+                                            <span class="tag">Firebase</span>
+                                            <span class="tag">Dart</span>
+                                        </div>
+                                        <div class="project-meta">
+                                            <span class="project-date">Oct 2023</span>
+                                            <span class="project-status in-progress">In Progress</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="studentAnalytics" class="dashboard-content">
+                        <!-- Analytics Header -->
+                        <div class="section-header">
+                            <h1><i class="fas fa-chart-line"></i> Analytics Dashboard</h1>
+                            <button class="view-all-btn" onclick="exportReports()">
+                                <i class="fas fa-download"></i> Export Report
+                            </button>
+                        </div>
+
+                        <!-- Analytics Overview -->
+                        <div class="analytics-overview">
+                            <div class="analytics-card">
+                                <div class="analytics-icon">
+                                    <i class="fas fa-trending-up"></i>
+                                </div>
+                                <div class="analytics-content">
+                                    <h3>85%</h3>
+                                    <p>Overall Performance</p>
+                                    <span class="trend positive">+5% this month</span>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="analytics-content">
+                                    <h3>142</h3>
+                                    <p>Hours Studied</p>
+                                    <span class="trend positive">+12h this week</span>
+                                </div>
+                            </div>
+                            <div class="analytics-card">
+                                <div class="analytics-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="analytics-content">
+                                    <h3>24</h3>
+                                    <p>Achievements</p>
+                                    <span class="trend positive">+3 this month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Charts -->
+                        <div class="analytics-charts">
+                            <div class="chart-container">
+                                <h2><i class="fas fa-chart-bar"></i> Performance Trends</h2>
+                                <div class="chart-placeholder">
+                                    <div class="chart-bars">
+                                        <div class="bar" style="height: 60%;" data-month="Jan"></div>
+                                        <div class="bar" style="height: 75%;" data-month="Feb"></div>
+                                        <div class="bar" style="height: 80%;" data-month="Mar"></div>
+                                        <div class="bar" style="height: 85%;" data-month="Apr"></div>
+                                        <div class="bar" style="height: 90%;" data-month="May"></div>
+                                        <div class="bar" style="height: 95%;" data-month="Jun"></div>
+                                    </div>
+                                    <div class="chart-labels">
+                                        <span>Jan</span>
+                                        <span>Feb</span>
+                                        <span>Mar</span>
+                                        <span>Apr</span>
+                                        <span>May</span>
+                                        <span>Jun</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <h2><i class="fas fa-pie-chart"></i> Activity Distribution</h2>
+                                <div class="pie-chart">
+                                    <div class="pie-segment academic" data-percentage="45">
+                                        <span class="segment-label">Academic</span>
+                                        <span class="segment-value">45%</span>
+                                    </div>
+                                    <div class="pie-segment extracurricular" data-percentage="30">
+                                        <span class="segment-label">Extracurricular</span>
+                                        <span class="segment-value">30%</span>
+                                    </div>
+                                    <div class="pie-segment professional" data-percentage="25">
+                                        <span class="segment-label">Professional</span>
+                                        <span class="segment-value">25%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Achievements -->
+                        <div class="recent-achievements">
+                            <h2><i class="fas fa-medal"></i> Recent Achievements</h2>
+                            <div class="achievements-list">
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <div class="achievement-content">
+                                        <h4>Code Master</h4>
+                                        <p>Completed 50+ coding challenges</p>
+                                        <span class="achievement-date">2 days ago</span>
+                                    </div>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="achievement-content">
+                                        <h4>Team Player</h4>
+                                        <p>Led 5+ group projects</p>
+                                        <span class="achievement-date">1 week ago</span>
+                                    </div>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <i class="fas fa-graduation-cap"></i>
+                                    </div>
+                                    <div class="achievement-content">
+                                        <h4>Scholar</h4>
+                                        <p>Maintained 90%+ GPA</p>
+                                        <span class="achievement-date">2 weeks ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+
+        <!-- Faculty Dashboard View -->
+        <div id="facultyView" class="view">
+            <div class="dashboard">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <div class="logo">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h2>Faculty Hub</h2>
+                        </div>
+                    </div>
+
+                    <nav class="nav">
+                        <ul>
+                            <li class="nav-item active" data-view="facultyDashboard">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </li>
+                            <li class="nav-item" data-view="facultyActivities">
+                                <i class="fas fa-tasks"></i>
+                                <span>Activity Tracker</span>
+                            </li>
+                            <li class="nav-item" data-view="facultyStudents">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>Student Details</span>
+                            </li>
+                            <li class="nav-item" data-view="facultyApprovals">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Approvals</span>
+                            </li>
+                            <li class="nav-item" data-view="facultyAnalytics">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Analytics</span>
+                            </li>
+                            <li class="nav-item faculty-settings-button-container" onclick="toggleFacultySettingsView()">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </li>
+                            <li class="nav-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <!-- Settings Content (hidden by default) for Faculty -->
+                    <div class="settings-content" id="facultySettingsContent" style="display: none;">
+                        <div class="settings-header">
+                            <button class="back-to-menu-btn" onclick="toggleFacultySettingsView()">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <div class="settings-title">
+                                <i class="fas fa-cog"></i>
+                                <h2>Settings</h2>
+                            </div>
+                        </div>
+                        <div class="settings-sections">
+                            <div class="settings-section">
+                                <h3><i class="fas fa-palette"></i> Theme</h3>
+                                <div class="theme-toggle-settings">
+                                    <div class="theme-toggle">
+                                        <span class="sun">☀️</span>
+                                        <input type="checkbox" id="themeToggleSettingsFaculty">
+                                        <label for="themeToggleSettingsFaculty" class="toggle-switch"></label>
+                                        <span class="moon">🌙</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                                <div class="settings-options">
+                                    <div class="option-item">
+                                        <span>Email Notifications</span>
+                                        <label class="toggle-switch-small">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <div class="option-item">
+                                        <span>Activity Reminders</span>
+                                        <label class="toggle-switch-small">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3><i class="fas fa-question-circle"></i> Help & Support</h3>
+                                <button class="help-btn" onclick="showHelp()">
+                                    <i class="fas fa-life-ring"></i>
+                                    <span>Get Help</span>
+                                </button>
+                            </div>
+
+                            <div class="settings-section">
+                                <h3><i class="fas fa-sign-out-alt"></i> Account</h3>
+                                <button class="logout-btn-settings" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Top Header -->
+                    <header class="top-header">
+                        <div class="header-left">
+                            <!-- Menu Button -->
+                            <button class="menu-btn">
+                                <i class="fas fa-bars"></i>
+                            </button>
+                            <h1>Welcome, <span class="gradient-text" id="facultyName">Dr. Smith!</span></h1>
+                            <p id="facultyDescription">Manage student activities and track academic progress</p>
+                        </div>
+
+                        <div class="header-right">
+                            <div class="notification-bell">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge">8</span>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="profile-info">
+                                    <span class="profile-name" id="facultyProfileName">Dr. Smith</span>
+                                    <span class="profile-role" id="facultyProfileRole">Faculty</span>
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+                                    alt="Profile Picture" class="profile-img">
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Faculty Dashboard Content -->
+                    <div id="facultyDashboard" class="dashboard-content active">
+                        <!-- Faculty Stats -->
+                        <section class="faculty-stats">
+                            <div class="stat-card faculty-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>15</h3>
+                                    <p>Pending Approvals</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+3 this week</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card faculty-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>120</h3>
+                                    <p>Total Students</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+5 new students</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card faculty-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>85%</h3>
+                                    <p>Activity Completion</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+2% this month</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card faculty-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>4.9</h3>
+                                    <p>Faculty Rating</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+0.1 this semester</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Main Content Grid -->
+                        <div class="content-grid">
+                            <!-- Pending Approvals -->
+                            <section class="pending-approvals">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-clock"></i> Pending Approvals</h2>
+                                    <button class="view-all-btn">View All</button>
+                                </div>
+
+                                <div class="approval-list">
+                                    <div class="approval-item">
+                                        <div class="approval-icon">
+                                            <i class="fas fa-certificate"></i>
+                                        </div>
+                                        <div class="approval-content">
+                                            <h4>John Doe</h4>
+                                            <p>Python Programming Certificate</p>
+                                            <span class="approval-time">2 hours ago</span>
+                                        </div>
+                                        <div class="approval-actions">
+                                            <button class="approve-btn" onclick="approveSubmission(this)">
+                                                <i class="fas fa-check"></i>
+                                                Approve
+                                            </button>
+                                            <button class="reject-btn" onclick="rejectSubmission(this)">
+                                                <i class="fas fa-times"></i>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="approval-item">
+                                        <div class="approval-icon">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="approval-content">
+                                            <h4>Sarah Wilson</h4>
+                                            <p>Data Science Workshop Participation</p>
+                                            <span class="approval-time">4 hours ago</span>
+                                        </div>
+                                        <div class="approval-actions">
+                                            <button class="approve-btn" onclick="approveSubmission(this)">
+                                                <i class="fas fa-check"></i>
+                                                Approve
+                                            </button>
+                                            <button class="reject-btn" onclick="rejectSubmission(this)">
+                                                <i class="fas fa-times"></i>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="approval-item">
+                                        <div class="approval-icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </div>
+                                        <div class="approval-content">
+                                            <h4>Mike Johnson</h4>
+                                            <p>Mobile App Development Project</p>
+                                            <span class="approval-time">1 day ago</span>
+                                        </div>
+                                        <div class="approval-actions">
+                                            <button class="approve-btn" onclick="approveSubmission(this)">
+                                                <i class="fas fa-check"></i>
+                                                Approve
+                                            </button>
+                                            <button class="reject-btn" onclick="rejectSubmission(this)">
+                                                <i class="fas fa-times"></i>
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Student Performance -->
+                            <section class="student-performance">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-chart-bar"></i> Student Performance</h2>
+                                    <button class="view-all-btn">View Details</button>
+                                </div>
+
+                                <div class="performance-chart">
+                                    <div class="chart-header">
+                                        <h4>Top Performing Students</h4>
+                                        <span class="chart-period">This Month</span>
+                                    </div>
+
+                                    <div class="performance-list">
+                                        <div class="performance-item">
+                                            <div class="student-info">
+                                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face"
+                                                    alt="Student">
+                                                <div class="student-details">
+                                                    <h5>Emily Chen</h5>
+                                                    <p>Computer Science</p>
+                                                </div>
+                                            </div>
+                                            <div class="performance-score">
+                                                <span class="score">95%</span>
+                                                <div class="score-bar">
+                                                    <div class="score-fill" style="width: 95%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="performance-item">
+                                            <div class="student-info">
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face"
+                                                    alt="Student">
+                                                <div class="student-details">
+                                                    <h5>Alex Rodriguez</h5>
+                                                    <p>Data Science</p>
+                                                </div>
+                                            </div>
+                                            <div class="performance-score">
+                                                <span class="score">92%</span>
+                                                <div class="score-bar">
+                                                    <div class="score-fill" style="width: 92%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="performance-item">
+                                            <div class="student-info">
+                                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face"
+                                                    alt="Student">
+                                                <div class="student-details">
+                                                    <h5>Lisa Park</h5>
+                                                    <p>Software Engineering</p>
+                                                </div>
+                                            </div>
+                                            <div class="performance-score">
+                                                <span class="score">89%</span>
+                                                <div class="score-bar">
+                                                    <div class="score-fill" style="width: 89%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Recent Faculty Actions -->
+                            <section class="recent-actions">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-history"></i> Recent Actions</h2>
+                                </div>
+
+                                <div class="action-list">
+                                    <div class="action-item">
+                                        <div class="action-icon approved">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <h4>Approved Project Submission</h4>
+                                            <p>E-commerce Platform by John Doe</p>
+                                            <span class="action-time">1 hour ago</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="action-item">
+                                        <div class="action-icon reviewed">
+                                            <i class="fas fa-eye"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <h4>Reviewed Certifications</h4>
+                                            <p>5 Python certificates reviewed</p>
+                                            <span class="action-time">3 hours ago</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="action-item">
+                                        <div class="action-icon updated">
+                                            <i class="fas fa-edit"></i>
+                                        </div>
+                                        <div class="action-content">
+                                            <h4>Updated Student Profile</h4>
+                                            <p>Sarah Wilson's portfolio updated</p>
+                                            <span class="action-time">5 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Quick Faculty Actions -->
+                            <section class="faculty-quick-actions">
+                                <div class="section-header">
+                                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                                </div>
+
+                                <div class="actions-grid">
+                                    <button class="action-btn faculty-action" onclick="showAddActivity()">
+                                        <i class="fas fa-plus"></i>
+                                        <span>Add Activity</span>
+                                    </button>
+
+                                    <button class="action-btn faculty-action" onclick="manageStudents()">
+                                        <i class="fas fa-users"></i>
+                                        <span>Manage Students</span>
+                                    </button>
+
+                                    <button class="action-btn faculty-action" onclick="exportReports()">
+                                        <i class="fas fa-download"></i>
+                                        <span>Export Reports</span>
+                                    </button>
+
+                                    <button class="action-btn faculty-action" onclick="viewAnalytics()">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>View Analytics</span>
+                                    </button>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Other Faculty Views -->
+                    <!-- Faculty Activity Tracker -->
+                    <div id="facultyActivities" class="dashboard-content">
+                        <div class="section-header">
+                            <h1><i class="fas fa-tasks"></i> Activity Tracker</h1>
+                            <button class="view-all-btn">
+                                <i class="fas fa-plus"></i> Add Activity
+                            </button>
+                        </div>
+
+                        <!-- Activity Filter Tabs -->
+                        <div class="activity-filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All Activities</button>
+                            <button class="filter-tab" data-filter="pending">Pending Review</button>
+                            <button class="filter-tab" data-filter="approved">Approved</button>
+                            <button class="filter-tab" data-filter="rejected">Rejected</button>
+                        </div>
+
+                        <!-- Activity Statistics -->
+                        <section class="activity-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>156</h3>
+                                    <p>Total Activities</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>23</h3>
+                                    <p>Pending Review</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>128</h3>
+                                    <p>Approved</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-times-circle"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>5</h3>
+                                    <p>Rejected</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Activity List -->
+                        <section class="activity-management">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Web Development Project</h4>
+                                    <p>Student: John Doe | Submitted: 2 hours ago</p>
+                                    <span class="activity-category">Academic</span>
+                                </div>
+                                <div class="activity-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="action-btn-small approve-btn">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="action-btn-small reject-btn">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Python Certification</h4>
+                                    <p>Student: Sarah Wilson | Submitted: 5 hours ago</p>
+                                    <span class="activity-category">Professional</span>
+                                </div>
+                                <div class="activity-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                    <button class="action-btn-small approve-btn">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="action-btn-small reject-btn">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="activity-item approved">
+                                <div class="activity-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Hackathon Participation</h4>
+                                    <p>Student: Mike Johnson | Approved: 1 day ago</p>
+                                    <span class="activity-category">Extracurricular</span>
+                                </div>
+                                <div class="activity-status approved">
+                                    <i class="fas fa-check"></i> Approved
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Faculty Student Management -->
+                    <div id="facultyStudents" class="dashboard-content">
+                        <div class="section-header">
+                            <h1><i class="fas fa-user-graduate"></i> Student Management</h1>
+                            <button class="view-all-btn">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </button>
+                        </div>
+
+                        <!-- Student Search and Filter -->
+                        <div class="student-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search students by name, ID, or course...">
+                            </div>
+                            <div class="filter-dropdown">
+                                <select>
+                                    <option>All Courses</option>
+                                    <option>Computer Science</option>
+                                    <option>Data Science</option>
+                                    <option>Software Engineering</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Student Statistics -->
+                        <section class="student-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>120</h3>
+                                    <p>Total Students</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-user-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>115</h3>
+                                    <p>Active Students</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>5</h3>
+                                    <p>Graduated</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Student List -->
+                        <section class="student-list">
+                            <div class="student-card">
+                                <div class="student-avatar">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=60&h=60&fit=crop&crop=face" alt="Student">
+                                </div>
+                                <div class="student-info">
+                                    <h4>Emily Chen</h4>
+                                    <p>Student ID: CS2024001</p>
+                                    <p>Course: Computer Science</p>
+                                    <span class="student-status active">Active</span>
+                                </div>
+                                <div class="student-stats-mini">
+                                    <div class="mini-stat">
+                                        <span class="stat-number">24</span>
+                                        <span class="stat-label">Activities</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <span class="stat-number">95%</span>
+                                        <span class="stat-label">Performance</span>
+                                    </div>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Profile
+                                    </button>
+                                    <button class="action-btn-small edit-btn">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="student-card">
+                                <div class="student-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Student">
+                                </div>
+                                <div class="student-info">
+                                    <h4>Alex Rodriguez</h4>
+                                    <p>Student ID: DS2024002</p>
+                                    <p>Course: Data Science</p>
+                                    <span class="student-status active">Active</span>
+                                </div>
+                                <div class="student-stats-mini">
+                                    <div class="mini-stat">
+                                        <span class="stat-number">18</span>
+                                        <span class="stat-label">Activities</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <span class="stat-number">92%</span>
+                                        <span class="stat-label">Performance</span>
+                                    </div>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Profile
+                                    </button>
+                                    <button class="action-btn-small edit-btn">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="student-card">
+                                <div class="student-avatar">
+                                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt="Student">
+                                </div>
+                                <div class="student-info">
+                                    <h4>Lisa Park</h4>
+                                    <p>Student ID: SE2024003</p>
+                                    <p>Course: Software Engineering</p>
+                                    <span class="student-status active">Active</span>
+                                </div>
+                                <div class="student-stats-mini">
+                                    <div class="mini-stat">
+                                        <span class="stat-number">21</span>
+                                        <span class="stat-label">Activities</span>
+                                    </div>
+                                    <div class="mini-stat">
+                                        <span class="stat-number">89%</span>
+                                        <span class="stat-label">Performance</span>
+                                    </div>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Profile
+                                    </button>
+                                    <button class="action-btn-small edit-btn">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Faculty Approvals Management -->
+                    <div id="facultyApprovals" class="dashboard-content">
+                        <div class="section-header">
+                            <h1><i class="fas fa-check-circle"></i> Approval Management</h1>
+                            <div class="approval-filters">
+                                <button class="filter-btn active" data-status="all">All</button>
+                                <button class="filter-btn" data-status="pending">Pending</button>
+                                <button class="filter-btn" data-status="approved">Approved</button>
+                                <button class="filter-btn" data-status="rejected">Rejected</button>
+                            </div>
+                        </div>
+
+                        <!-- Approval Statistics -->
+                        <section class="approval-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>15</h3>
+                                    <p>Pending Approvals</p>
+                                    <div class="stat-trend urgent">
+                                        <i class="fas fa-exclamation"></i>
+                                        <span>Requires attention</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>89</h3>
+                                    <p>Approved Today</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+12 from yesterday</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>3</h3>
+                                    <p>Rejected Today</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-down"></i>
+                                        <span>-2 from yesterday</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Pending Approvals List -->
+                        <section class="approvals-list">
+                            <h2><i class="fas fa-hourglass-half"></i> Pending Approvals</h2>
+                            
+                            <div class="approval-item priority-high">
+                                <div class="approval-priority">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="approval-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="approval-content">
+                                    <h4>AWS Cloud Certification</h4>
+                                    <p><strong>Student:</strong> John Doe (CS2024001)</p>
+                                    <p><strong>Submitted:</strong> 2 hours ago</p>
+                                    <p><strong>Type:</strong> Professional Certification</p>
+                                    <div class="approval-attachments">
+                                        <i class="fas fa-paperclip"></i>
+                                        <span>3 attachments</span>
+                                    </div>
+                                </div>
+                                <div class="approval-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                    <button class="action-btn-small approve-btn">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="action-btn-small reject-btn">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="approval-item">
+                                <div class="approval-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="approval-content">
+                                    <h4>React.js Project Submission</h4>
+                                    <p><strong>Student:</strong> Sarah Wilson (DS2024002)</p>
+                                    <p><strong>Submitted:</strong> 5 hours ago</p>
+                                    <p><strong>Type:</strong> Academic Project</p>
+                                    <div class="approval-attachments">
+                                        <i class="fas fa-paperclip"></i>
+                                        <span>GitHub repository link</span>
+                                    </div>
+                                </div>
+                                <div class="approval-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                    <button class="action-btn-small approve-btn">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="action-btn-small reject-btn">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="approval-item">
+                                <div class="approval-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="approval-content">
+                                    <h4>Hackathon Participation Certificate</h4>
+                                    <p><strong>Student:</strong> Mike Johnson (SE2024003)</p>
+                                    <p><strong>Submitted:</strong> 1 day ago</p>
+                                    <p><strong>Type:</strong> Extracurricular Activity</p>
+                                    <div class="approval-attachments">
+                                        <i class="fas fa-paperclip"></i>
+                                        <span>Certificate image</span>
+                                    </div>
+                                </div>
+                                <div class="approval-actions">
+                                    <button class="action-btn-small view-btn">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                    <button class="action-btn-small approve-btn">
+                                        <i class="fas fa-check"></i> Approve
+                                    </button>
+                                    <button class="action-btn-small reject-btn">
+                                        <i class="fas fa-times"></i> Reject
+                                    </button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Recent Approval History -->
+                        <section class="approval-history">
+                            <h2><i class="fas fa-history"></i> Recent Approval History</h2>
+                            
+                            <div class="approval-item approved">
+                                <div class="approval-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="approval-content">
+                                    <h4>Data Science Competition Winner</h4>
+                                    <p><strong>Student:</strong> Emily Chen</p>
+                                    <p><strong>Approved:</strong> 2 hours ago by Dr. Smith</p>
+                                </div>
+                                <div class="approval-status approved">
+                                    <i class="fas fa-check"></i> Approved
+                                </div>
+                            </div>
+
+                            <div class="approval-item rejected">
+                                <div class="approval-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="approval-content">
+                                    <h4>Incomplete Project Documentation</h4>
+                                    <p><strong>Student:</strong> David Lee</p>
+                                    <p><strong>Rejected:</strong> 3 hours ago by Dr. Smith</p>
+                                    <p><strong>Reason:</strong> Missing technical documentation</p>
+                                </div>
+                                <div class="approval-status rejected">
+                                    <i class="fas fa-times"></i> Rejected
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Faculty Analytics Dashboard -->
+                    <div id="facultyAnalytics" class="dashboard-content">
+                        <div class="section-header">
+                            <h1><i class="fas fa-chart-bar"></i> Analytics Dashboard</h1>
+                            <div class="analytics-controls">
+                                <select class="time-filter">
+                                    <option>Last 7 days</option>
+                                    <option>Last 30 days</option>
+                                    <option>Last 3 months</option>
+                                    <option>This semester</option>
+                                </select>
+                                <button class="view-all-btn">
+                                    <i class="fas fa-download"></i> Export Report
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Analytics Overview -->
+                        <section class="analytics-overview">
+                            <div class="stat-card analytics-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>120</h3>
+                                    <p>Active Students</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+8% this month</span>
+                                    </div>
+                                </div>
+                                <div class="stat-chart">
+                                    <div class="mini-chart">
+                                        <div class="chart-bar" style="height: 60%"></div>
+                                        <div class="chart-bar" style="height: 80%"></div>
+                                        <div class="chart-bar" style="height: 45%"></div>
+                                        <div class="chart-bar" style="height: 90%"></div>
+                                        <div class="chart-bar" style="height: 75%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card analytics-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>1,247</h3>
+                                    <p>Activities Completed</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+15% this month</span>
+                                    </div>
+                                </div>
+                                <div class="stat-chart">
+                                    <div class="mini-chart">
+                                        <div class="chart-bar" style="height: 70%"></div>
+                                        <div class="chart-bar" style="height: 85%"></div>
+                                        <div class="chart-bar" style="height: 60%"></div>
+                                        <div class="chart-bar" style="height: 95%"></div>
+                                        <div class="chart-bar" style="height: 80%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card analytics-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-percentage"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>87.5%</h3>
+                                    <p>Approval Rate</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+3% this month</span>
+                                    </div>
+                                </div>
+                                <div class="stat-chart">
+                                    <div class="progress-circle">
+                                        <div class="circle-progress" style="--progress: 87.5%"></div>
+                                        <span class="circle-text">87.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stat-card analytics-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>4.8</h3>
+                                    <p>Average Performance</p>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>+0.2 this month</span>
+                                    </div>
+                                </div>
+                                <div class="stat-chart">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Charts Section -->
+                        <div class="analytics-grid">
+                            <!-- Activity Trends Chart -->
+                            <section class="chart-section">
+                                <div class="chart-header">
+                                    <h3><i class="fas fa-line-chart"></i> Activity Trends</h3>
+                                    <div class="chart-legend">
+                                        <span class="legend-item">
+                                            <div class="legend-color" style="background: var(--primary-gradient)"></div>
+                                            Submissions
+                                        </span>
+                                        <span class="legend-item">
+                                            <div class="legend-color" style="background: var(--success-gradient)"></div>
+                                            Approvals
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="chart-placeholder">
+                                        <div class="chart-bars">
+                                            <div class="bar-group">
+                                                <div class="bar submissions" style="height: 60%"></div>
+                                                <div class="bar approvals" style="height: 45%"></div>
+                                                <span class="bar-label">Mon</span>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar submissions" style="height: 80%"></div>
+                                                <div class="bar approvals" style="height: 70%"></div>
+                                                <span class="bar-label">Tue</span>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar submissions" style="height: 45%"></div>
+                                                <div class="bar approvals" style="height: 40%"></div>
+                                                <span class="bar-label">Wed</span>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar submissions" style="height: 90%"></div>
+                                                <div class="bar approvals" style="height: 85%"></div>
+                                                <span class="bar-label">Thu</span>
+                                            </div>
+                                            <div class="bar-group">
+                                                <div class="bar submissions" style="height: 75%"></div>
+                                                <div class="bar approvals" style="height: 65%"></div>
+                                                <span class="bar-label">Fri</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Student Performance Distribution -->
+                            <section class="chart-section">
+                                <div class="chart-header">
+                                    <h3><i class="fas fa-pie-chart"></i> Performance Distribution</h3>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="performance-distribution">
+                                        <div class="performance-item">
+                                            <div class="performance-bar excellent" style="width: 35%"></div>
+                                            <span class="performance-label">Excellent (90-100%)</span>
+                                            <span class="performance-count">42 students</span>
+                                        </div>
+                                        <div class="performance-item">
+                                            <div class="performance-bar good" style="width: 40%"></div>
+                                            <span class="performance-label">Good (80-89%)</span>
+                                            <span class="performance-count">48 students</span>
+                                        </div>
+                                        <div class="performance-item">
+                                            <div class="performance-bar average" style="width: 20%"></div>
+                                            <span class="performance-label">Average (70-79%)</span>
+                                            <span class="performance-count">24 students</span>
+                                        </div>
+                                        <div class="performance-item">
+                                            <div class="performance-bar below" style="width: 5%"></div>
+                                            <span class="performance-label">Below Average (<70%)</span>
+                                            <span class="performance-count">6 students</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Top Performing Students -->
+                            <section class="chart-section">
+                                <div class="chart-header">
+                                    <h3><i class="fas fa-trophy"></i> Top Performers This Month</h3>
+                                </div>
+                                <div class="top-performers">
+                                    <div class="performer-item">
+                                        <div class="performer-rank">1</div>
+                                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="Student" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h4>Emily Chen</h4>
+                                            <p>Computer Science</p>
+                                        </div>
+                                        <div class="performer-score">98%</div>
+                                    </div>
+                                    <div class="performer-item">
+                                        <div class="performer-rank">2</div>
+                                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face" alt="Student" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h4>Alex Rodriguez</h4>
+                                            <p>Data Science</p>
+                                        </div>
+                                        <div class="performer-score">95%</div>
+                                    </div>
+                                    <div class="performer-item">
+                                        <div class="performer-rank">3</div>
+                                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face" alt="Student" class="performer-avatar">
+                                        <div class="performer-info">
+                                            <h4>Lisa Park</h4>
+                                            <p>Software Engineering</p>
+                                        </div>
+                                        <div class="performer-score">92%</div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Activity Categories -->
+                            <section class="chart-section">
+                                <div class="chart-header">
+                                    <h3><i class="fas fa-tags"></i> Activity Categories</h3>
+                                </div>
+                                <div class="category-stats">
+                                    <div class="category-item">
+                                        <div class="category-icon academic">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="category-info">
+                                            <h4>Academic</h4>
+                                            <p>567 activities</p>
+                                            <div class="category-progress">
+                                                <div class="progress-bar" style="width: 65%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="category-item">
+                                        <div class="category-icon professional">
+                                            <i class="fas fa-briefcase"></i>
+                                        </div>
+                                        <div class="category-info">
+                                            <h4>Professional</h4>
+                                            <p>234 activities</p>
+                                            <div class="category-progress">
+                                                <div class="progress-bar" style="width: 35%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="category-item">
+                                        <div class="category-icon extracurricular">
+                                            <i class="fas fa-users"></i>
+                                        </div>
+                                        <div class="category-info">
+                                            <h4>Extracurricular</h4>
+                                            <p>446 activities</p>
+                                            <div class="category-progress">
+                                                <div class="progress-bar" style="width: 55%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div id="facultySettings" class="dashboard-content">
+                        <h2>Faculty Settings</h2>
+                        <p>Manage your faculty account settings.</p>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
